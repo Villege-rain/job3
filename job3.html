@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>长笛社 - 招新啦</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* 导航栏样式 */
+        nav {
+            background-color: #2c3e50;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #3498db;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        /* 英雄区域 */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('flute-hero.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* 通用区块样式 */
+        .section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+            color: #2c3e50;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: #3498db;
+            margin: 1rem auto;
+        }
+
+        /* 社团简介 */
+        .about {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 活动展示 */
+        .activities {
+            background-color: white;
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .activity-card {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .activity-img {
+            height: 800px;
+            overflow: hidden;
+        }
+
+        .activity-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .activity-card:hover .activity-img img {
+            transform: scale(1.1);
+        }
+
+        .activity-info {
+            padding: 1.5rem;
+        }
+
+        /* 本学期活动安排表格样式 */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem auto;
+            background-color: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            border: 1px solid #ddd;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .schedule-table th {
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        .schedule-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .schedule-table tr:hover {
+            background-color: #f1f9ff;
+        }
+
+        /* 成员风采 */
+        .members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .member-card {
+            text-align: center;
+        }
+
+        .member-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 1rem;
+            border: 5px solid #3498db;
+        }
+
+        .member-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 招新信息 */
+        .recruit {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+        }
+
+        .recruit .section-title {
+            color: white;
+        }
+
+        .recruit .section-title::after {
+            background-color: #3498db;
+        }
+
+        .recruit-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            color: #333;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .form-table td {
+            padding: 1rem;
+            vertical-align: top;
+        }
+
+        .form-table td:first-child {
+            width: 30%;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-table input[type="text"],
+        .form-table input[type="tel"],
+        .form-table input[type="email"],
+        .form-table select,
+        .form-table textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-table textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-item, .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-group {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .submit-btn, .reset-btn {
+            padding: 0.8rem 2rem;
+            margin: 0 0.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .submit-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .reset-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .reset-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .tip {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            font-style: italic;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        .contact-info {
+            margin-bottom: 1rem;
+        }
+
+        .audio-container {
+            text-align: center;
+            padding: 2rem 0;
+            background-color: #f1f1f1;
+        }
+
+        /* 返回顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #3498db;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            z-index: 999;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: #2980b9;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .about {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .back-to-top {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            /* 表格响应式处理 */
+            .schedule-table {
+                font-size: 0.9rem;
+            }
+
+            .schedule-table th,
+            .schedule-table td {
+                padding: 0.7rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">长笛<span>社</span></div>
+            <div class="nav-links">
+                <a href="#home">首页</a>
+                <a href="#about">社团简介</a>
+                <a href="#activities">活动展示</a>
+                <a href="#schedule">活动安排</a>
+                <a href="#members">成员风采</a>
+                <a href="#recruit">在线报名</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>长笛社招新啦</h1>
+            <p>用悠扬笛声，谱写青春乐章</p>
+            <a href="#recruit" class="btn">立即加入</a>
+        </div>
+    </section>
+
+    <!-- 音频播放区 -->
+    <div class="audio-container">
+        <h3>聆听长笛之声</h3>
+        <audio src="长笛社宣传音乐.mp3" controls loop style="margin-top: 1rem;">
+            您的浏览器不支持音频播放
+        </audio>
+    </div>
+
+    <!-- 社团简介 -->
+    <section id="about" class="section">
+        <h2 class="section-title">社团简介</h2>
+        <div class="about">
+            <div class="about-text">
+                <h3>关于我们</h3>
+                <p>长笛社成立于20XX年，是校内最具影响力的器乐类社团之一。我们致力于传播长笛文化，培养学生的音乐素养，为热爱长笛的同学提供一个交流与展示的平台。</p>
+                <p>无论你是有基础的老手，还是零基础的新手，只要你热爱音乐、喜欢长笛，我们都欢迎你的加入！社团定期开展训练、演出、交流活动，让每位成员都能在音乐中收获成长与友谊。</p>
+                <br>
+                <h3>社团宗旨</h3>
+                <p>以笛会友，以乐育人，用音乐连接心灵，用笛声传递美好。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 活动展示 -->
+    <section id="activities" class="section activities">
+        <h2 class="section-title">活动展示</h2>
+        <div class="activity-grid">
+            <div class="activity-card">
+                <div class="activity-img">
+                    <a href="club_intro.html">
+                        <img src="长笛社演奏.png" alt="日常训练">
+                    </a>
+                </div>
+                <div class="activity-info">
+                    <h3>日常训练</h3>
+                    <p>每周固定时间开展集体训练，专业老师指导，从基础技巧到合奏排练，循序渐进提升演奏水平。</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 视频展示区 -->
+        <div style="margin-top: 3rem; text-align: center;">
+            <h3>演出视频</h3>
+            <video src="11月7日.mp4" controls width="80%" style="margin-top: 1rem; border-radius: 10px;">
+                您的浏览器不支持视频播放
+            </video>
+        </div>
+    </section>
+
+    <!-- 本学期活动安排 -->
+    <section id="schedule" class="section">
+        <h2 class="section-title">本学期活动安排</h2>
+        
+        <!-- 跨多行多列表格 -->
+        <table class="schedule-table">
+            <!-- 第一行：标题跨4列 -->
+            <tr>
+                <th colspan="4">长笛社 2025 年春季学期活动安排表</th>
+            </tr>
+            <!-- 第二行：表头（居中显示） -->
+            <tr>
+                <th>活动名称</th>
+                <th>时间</th>
+                <th>地点</th>
+                <th>参与对象</th>
+            </tr>
+            <!-- 第三行：新成员见面会 -->
+            <tr>
+                <td>新成员见面会</td>
+                <td>2025年3月10日 14:00-16:00</td>
+                <td rowspan="2">艺术楼302教室</td>
+                <td>全体新成员</td>
+            </tr>
+            <!-- 第四行：基础教学公开课 -->
+            <tr>
+                <td>长笛基础教学公开课</td>
+                <td>2025年3月17日 14:00-17:00</td>
+                <td>新成员为主，老成员可旁听</td>
+            </tr>
+            <!-- 第五行：日常训练（跨2行） -->
+            <tr>
+                <td rowspan="2">每周常规训练</td>
+                <td>3月-6月 每周五 18:30-20:30</td>
+                <td>艺术楼301教室</td>
+                <td>全体成员</td>
+            </tr>
+            <tr>
+                <td>3月-6月 每周日 9:00-11:00</td>
+                <td>艺术楼301教室</td>
+                <td>全体成员</td>
+            </tr>
+            <!-- 第六行：校园艺术节演出 -->
+            <tr>
+                <td>校园艺术节专场演出</td>
+                <td>2025年5月20日 19:00-21:00</td>
+                <td>学校大礼堂</td>
+                <td>表演组成员</td>
+            </tr>
+            <!-- 第七行：跨校交流活动（跨2列） -->
+            <tr>
+                <td>高校长笛社交流音乐会</td>
+                <td>2025年6月15日 全天</td>
+                <td colspan="2">市音乐厅（全体成员参与）</td>
+            </tr>
+        </table>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <p>注：所有活动时间可能根据实际情况微调，具体以社团通知为准</p>
+            <div><a href="#top" class="btn" style="margin-top: 1rem;">返回顶部</a></div>
+        </div>
+    </section>
+
+    <!-- 成员风采 -->
+    <section id="members" class="section">
+        <h2 class="section-title">成员故事</h2>
+        <div class="members" style="display: flex; flex-direction: column; gap: 2.5rem;">
+            <!-- 社长故事 -->
+            <div class="member-story" style="background: #f9f9f9; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                <h3 style="color: #2c3e50; margin-bottom: 1rem; border-bottom: 1px solid #3498db; padding-bottom: 0.5rem;">张明 - 社长</h3>
+                <p>与长笛的缘分始于高中的一次校园音乐会。当《卡农》的旋律从舞台上传来，我突然觉得："这就是我想做的事"。从那天起，省吃俭用买了第一支长笛，每天放学后在琴房练到保安来催。</p>
+                <p style="margin-top: 1rem;">如今演奏长笛6年，从古典乐到现代流行曲都能驾驭。作为社长，最骄傲的不是自己的技巧进步，而是看着社团从10人发展到40人——记得去年招新，有个同学说"听了你们的合奏，我也想试试"，现在他已经能在晚会上独奏了。</p>
+            </div>
+
+            <!-- 副社长故事 -->
+            <div class="member-story" style="background: #f9f9f9; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                <h3 style="color: #2c3e50; margin-bottom: 1rem; border-bottom: 1px solid #3498db; padding-bottom: 0.5rem;">李华 - 副社长</h3>
+                <p>曾以为长笛只能独奏，直到加入社团后才发现合奏的魅力。刚入社时总想着"突出自己"，结果排练时总跟别人合不上拍。社长说："合奏就像聊天，要学会听别人说话"。</p>
+                <p style="margin-top: 1rem;">现在负责社团的合奏编排，去年改编的《青花瓷》在市级比赛拿了二等奖。最感动的是看到零基础的社员从"吹不响"到能跟上合奏——音乐的意义，或许就是一群人用不同的声音，讲同一个故事。</p>
+            </div>
+
+            <!-- 资深成员故事 -->
+            <div class="member-story" style="background: #f9f9f9; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                <h3 style="color: #2c3e50; margin-bottom: 1rem; border-bottom: 1px solid #3498db; padding-bottom: 0.5rem;">王芳 - 资深成员</h3>
+                <p>5年前因为"想给生活加点诗意"加入社团，没想到长笛成了我表达情绪的方式。开心时吹《欢乐颂》，难过时奏《月光》，甚至会把课堂上学的古诗谱成简单的旋律。</p>
+                <p style="margin-top: 1rem;">现在主要带新人，最常说的一句话是"别怕吹错"。记得有个社员总因为紧张跑调，我带她在操场边练——风吹过树叶的声音成了伴奏，后来她笑着说："原来音乐不用那么完美"。</p>
+            </div>
+
+            <!-- 新成员故事 -->
+            <div class="member-story" style="background: #f9f9f9; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                <h3 style="color: #2c3e50; margin-bottom: 1rem; border-bottom: 1px solid #3498db; padding-bottom: 0.5rem;">赵伟 - 新成员代表</h3>
+                <p>半年前还是个"连长笛孔都数不清"的小白，报名时手都在抖——怕自己学不会。第一次上课，手指僵硬得像木头，吹出来的声音像"漏气的风箱"，偷偷躲在琴房哭了好几次。</p>
+                <p style="margin-top: 1rem;">是学长学姐们每天陪我加练：社长帮我纠正姿势，李华教我认乐谱，王芳学姐甚至录了慢版示范音频。现在不仅能吹《小星星》，上周还在社团开放日表演了《千与千寻》主题曲。想对犹豫要不要加入的同学说："别怕零基础，这里有人愿意等你慢慢成长"。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 在线报名 -->
+    <section id="recruit" class="section recruit">
+        <h2 class="section-title">在线报名</h2>
+        <div class="recruit-form">
+            <h1>长笛社在线报名表</h1>
+            <form action="#" method="post">
+                <table class="form-table">
+                    <!-- 1. 姓名 -->
+                    <tr>
+                        <td>姓名：</td>
+                        <td>
+                            <input type="text" name="name" required>
+                        </td>
+                    </tr>
+
+                    <!-- 2. 性别 -->
+                    <tr>
+                        <td>性别：</td>
+                        <td>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" name="gender" id="male" value="male" required>
+                                    <label for="male">男</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="gender" id="female" value="female">
+                                    <label for="female">女</label>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- 3. 出生日期 -->
+                    <tr>
+                        <td>出生日期：</td>
+                        <td>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <input type="text" name="birth-year" placeholder="年" required>
+                                <input type="text" name="birth-month" placeholder="月" required>
+                                <input type="text" name="birth-day" placeholder="日" required>
+                            </div>
+                            <div class="tip">例如：2003 9 15</div>
+                        </td>
+                    </tr>
+
+                    <!-- 4. 手机邮箱 -->
+                    <tr>
+                        <td>手机：</td>
+                        <td>
+                            <input type="text" name="phone" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>邮箱：</td>
+                        <td>
+                            <input type="text" name="email" required>
+                        </td>
+                    </tr>
+
+                    <!-- 5. 是否有乐器基础 -->
+                    <tr>
+                        <td>是否有乐器基础：</td>
+                        <td>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" name="instrument" id="yes" value="yes" required>
+                                    <label for="yes">是</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="instrument" id="no" value="no">
+                                    <label for="no">否</label>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- 6. 兴趣方向 -->
+                    <tr>
+                        <td>兴趣方向：</td>
+                        <td>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="interest" id="interest1" value="classical">
+                                    <label for="interest1">古典音乐</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="interest" id="interest2" value="pop">
+                                    <label for="interest2">流行音乐</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="interest" id="interest3" value="ensemble">
+                                    <label for="interest3">合奏表演</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="interest" id="interest4" value="creation">
+                                    <label for="interest4">音乐创作</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="interest" id="interest5" value="theory">
+                                    <label for="interest5">音乐理论</label>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- 7. 年级 -->
+                    <tr>
+                        <td>年级：</td>
+                        <td>
+                            <select name="grade" required>
+                                <option value="" disabled selected>请选择年级</option>
+                                <option value="freshman">大一</option>
+                                <option value="sophomore">大二</option>
+                                <option value="junior">大三</option>
+                                <option value="senior">大四</option>
+                                <option value="graduate">研究生</option>
+                            </select>
+                        </td>
+                    </tr>
+
+                    <!-- 8. 自我介绍 -->
+                    <tr>
+                        <td>自我介绍：</td>
+                        <td>
+                            <textarea name="introduction" placeholder="请简单介绍自己、以及加入长笛社的理由……" required></textarea>
+                        </td>
+                    </tr>
+
+                    <!-- 9. 是否服从活动安排 -->
+                    <tr>
+                        <td>是否服从活动安排：</td>
+                        <td>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" name="arrange" id="agree" value="agree" required>
+                                    <label for="agree">是</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="arrange" id="disagree" value="disagree">
+                                    <label for="disagree">否</label>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- 10. 提交操作 -->
+                    <tr>
+                        <td colspan="2" style="text-align: center;">
+                            <div class="btn-group">
+                                <input type="submit" value="提交" class="submit-btn">
+                                <input type="reset" value="重置" class="reset-btn">
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="contact-info">
+            <p>联系我们：fluteclub@school.com</p>
+            <p>咨询电话：123-4567-8910</p>
+            <p>活动地点：学校艺术楼302室</p>
+        </div>
+        <p>&copy; 2025 长笛社 版权所有</p>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <a href="#home" class="back-to-top">↑</a>
+
+    <script>
+        // 处理返回顶部按钮显示/隐藏
+        const backToTopBtn = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        // 平滑滚动效果
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
